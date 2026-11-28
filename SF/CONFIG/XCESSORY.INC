@@ -43,9 +43,4 @@ nttpad	equ	0
 ;####################################################################################################################
 
 ; Sanity checks (do not touch)
-	IFNE	mouseon
-	IFEQ	nttpad-2
-	printf	"Mouse and NTT Pad cannot both be on port 2!"
-	fail
-	ENDC
-	ENDC
+; N/A

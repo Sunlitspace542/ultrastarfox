@@ -1221,6 +1221,12 @@ ntt_port = 1
 	ENDC
 ; Poll NTT Data Pad
 	a8
+	IFEQ	nttpad-2
+	IFNE	mouseon
+	lda	mouse_con1
+	lbne	.skipnttpoll
+	ENDC
+	ENDC	nttpad-2
 	IFNE	RUMBLE
 ; This has to be done to keep rumble from borking the controller read
 	lda	#$01
@@ -1268,6 +1274,7 @@ ntt_port = 1
 	lda	nttread
 	sta	nttlast
 	a8
+.skipnttpoll
 	ENDC	;nttpad
 
 	jsr	setinidisp
