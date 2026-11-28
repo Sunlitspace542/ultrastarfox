@@ -615,7 +615,7 @@ msuvideoirqhan
 	inc	irqCounter	; increment IRQ counter
 
 	nastyon
-	jsl	irqcode_l
+;	jsl	irqcode_l
 .msuvideo_doneirq
 	a8
 	inc	framec
