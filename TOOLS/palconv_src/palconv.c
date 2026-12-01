@@ -134,12 +134,10 @@ void getFileExtension(char *input, char *output) {
 }
 
 int main(int argc, char *argv[]) {
-	
 	char inputExtension[5];
 	char outputExtension[5];
-	
 	struct stat fileInfo;
-	
+
 	// Check arguments
 	if (argc != 3) {
 		printf(
@@ -207,7 +205,7 @@ int main(int argc, char *argv[]) {
 			return 1;
 		}
 		fseek(input, sizeof(SCLheader), SEEK_SET); // Skip .SCL header
-		fread(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, input); // Write palette data
+		fread(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, input); // Read palette data
 	}
 	
 	// Handle output format
