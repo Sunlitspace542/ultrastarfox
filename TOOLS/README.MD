@@ -105,10 +105,9 @@ Output is written to ``col.tmp``.
 ## palconv.exe/palconv_win64.exe
 **Tool made by Sunlit**  
 **Windows/DOS executables**  
-Tool that can convert to/from PAL/COL/SCL palettes.  
+Tool that can convert between PAL, COL, and SCL palettes.  
 To use:  
-``Usage: pc.exe [input_file] [output_file] [conversion type]``  
-Types: ``col2scl`` ``scl2col`` ``scl2pal`` ``pal2scl`` ``pal2col``  
+``Usage: pc.exe [input_file] [output_file]``  
 
 ## MAPDEC.EXE
 **Tool made by Sunlit**  
