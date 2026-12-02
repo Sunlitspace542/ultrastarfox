@@ -5756,8 +5756,8 @@ TESTKEYDOWN2	MACRO
 	bit	#padl_\1
 	ENDM
 ;-------------------------------------------------------------------
-irv	macro ; something to do with IRQ (IRQ Variable?)
-	dw	(\1)&WM ; Direct Write value in arg 1 & $FFFF ?
+irv	macro ; Define IRQ jump table entry
+	dw	(\1)&WM
 	endm
 ;-------------------------------------------------------------------
 

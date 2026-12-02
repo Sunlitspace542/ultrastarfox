@@ -34,8 +34,9 @@ NOBGTRANS	=	0 ; something to do with the transfer loop? (BG = background?)
 	shorta
 	shorti
 irqcode_l	ldx	trans_flag ; Load transfer flag into X
-	jmp	(.tab&WM,x) ; Jump to LUT &$FFFF?
-.tab	irv	irqblank ; declare IRQ variables?
+	jmp	(.tab&WM,x)	; Jump to IRQ routine based on value of X
+.tab	; IRQ jump table
+	irv	irqblank	;0
 	irv	irqbit1		;2
 	irv	irqbit2		;4
 	irv	irqbit3		;6
