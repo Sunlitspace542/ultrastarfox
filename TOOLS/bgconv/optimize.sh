@@ -1,6 +1,6 @@
 echo "======"
 echo "Star Fox Background Optimizer 9000"
-echo "Tool by Sunlit, version 1.0_l"
+echo "Tool by Sunlit, version 1.1_l"
 echo "======"
 
 echo "Enter the input 512x512 PNG file prefix (without extension): "
@@ -24,8 +24,8 @@ echo "Running superfamiconv..."
 echo "======"
 echo " "
 
-bin/superfamiconv tiles -v -i ${infile}_tall.png -p ${inpal}.PAL --out-data ${outfile}.cgx --bpp 4
-bin/superfamiconv map -v -i ${infile}_tall.png -p ${inpal}.PAL -t ${outfile}.cgx --out-data ${outfile}.scr --bpp 4
+bin/superfamiconv tiles -v -i ${infile}_tall.png -p ${inpal}.pal -d ${outfile}.cgx -B 4
+bin/superfamiconv map -v -i ${infile}_tall.png -p ${inpal}.pal -t ${outfile}.cgx -d ${outfile}.scr -B 4
 rm -rf ${infile}_tall.png
 
 echo " "

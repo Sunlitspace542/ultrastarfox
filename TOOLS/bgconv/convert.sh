@@ -1,6 +1,6 @@
 echo "======"
 echo "Star Fox Background Maker 9000"
-echo "Tool by Sunlit, version 1.1_l"
+echo "Tool by Sunlit, version 1.2_l"
 echo "======"
 
 echo " "
@@ -28,7 +28,7 @@ echo "Running superfamiconv..."
 echo "======"
 echo " "
 
-bin/superfamiconv -v -i ${infile}_tall.png -B 4 --color-zero \#00000000 -p ${outfile}.pal -t ${outfile}.cgx -m ${outfile}.scr
+bin/superfamiconv convert -v -i ${infile}_tall.png -B 4 -Z \#00000000 -T 192 -p ${outfile}.pal -t ${outfile}.cgx -m ${outfile}.scr
 
 rm -rf ${infile}_tall.png
 
@@ -36,18 +36,14 @@ echo " "
 echo "======"
 echo "PNG to CGX/SCR conversion complete."
 echo "Ensure the tileset has 192 tiles or less, and the palette contains 111 colors or less."
-echo "Look in the log above for text that says \"Created palette with...\" and \"Created optimized tileset with...\""
-echo "After verifying, press any key to pad the palette file to 0x200 bytes and create a .col format palette."
+echo "Look in the log above for text that says \"Created palette with...\" and \"Created tileset with...\""
+echo "After verifying, press any key to create a .col format palette."
 echo "======"
 echo " "
 
 read -n1 -r -p "Press any key to continue..." key
 
-python3 bin/padpal.py ${outfile}.pal
-rm -rf ${outfile}.pal
-cp ${outfile}.col ${outfile}.pal
-rm -rf ${outfile}.col
-bin/palconv ${outfile}.pal ${outfile}.col pal2col
+bin/palconv ${outfile}.pal ${outfile}.col
 
 echo " "
 echo "======"
