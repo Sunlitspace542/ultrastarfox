@@ -102,12 +102,12 @@ To use:
 ``inccol [.col file] [start offset] [end offset]``  
 Output is written to ``col.tmp``.  
 
-## palconv.exe/palconv_win64.exe
+## palconv.exe
 **Tool made by Sunlit**  
 **Windows/DOS executables**  
 Tool that can convert between PAL, COL, and SCL palettes.  
 To use:  
-``Usage: pc.exe [input_file] [output_file]``  
+``Usage: palconv.exe [input_file] [output_file]``  
 
 ## MAPDEC.EXE
 **Tool made by Sunlit**  

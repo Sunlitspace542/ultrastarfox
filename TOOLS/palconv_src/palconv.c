@@ -3,7 +3,6 @@
 #include <stdint.h>
 #include <string.h>
 #include <ctype.h>
-#include <sys/stat.h>
 
 // palconv by Sunlit
 // Converts between COL, SCL and PAL.
@@ -127,17 +126,39 @@ void toLowercase(char *str) {
 }
 
 // Read in file extension
-void getFileExtension(char *input, char *output) {
-	strncpy(output, input+(strlen(input)-4), 5);
+void getFileExtension(const char *input, char *output) {
+	size_t length = strlen(input);
+	if (length < 4) {
+		output[0] = '\0';
+		return;
+	}
+	memcpy(output, input + length - 4, 4);
+	output[4] = '\0';
 	toLowercase(output);
-	output[5] = '\0';
+}
+
+// Get file size
+long getFileSize(const char *filename) {
+	FILE *fp = fopen(filename, "rb");
+	if (fp == NULL) {
+		return -1;
+	}
+	
+	if (fseek(fp, 0, SEEK_END) != 0) {
+		fclose(fp);
+		return -1;
+	}
+	
+	long size = ftell(fp);
+	fclose(fp);
+	return size;
 }
 
 int main(int argc, char *argv[]) {
 	char inputExtension[5];
 	char outputExtension[5];
-	struct stat fileInfo;
-
+	long fileSize = 0;
+	
 	// Check arguments
 	if (argc != 3) {
 		printf(
@@ -176,51 +197,50 @@ int main(int argc, char *argv[]) {
 		return 1;
 	}
 	
-	// Stat file to get size
-	if (!stat(argv[1],&fileInfo)){
-		printf("Error: Couldn't stat %s!\n",argv[1]);
+	// Get input file size
+	fileSize = getFileSize(argv[1]);
+	if (fileSize == -1) {
+		printf("Error: Could not get size of %s!",argv[1]);
 		return 1;
 	}
 	
 	// Handle input format
 	if ((!(strcmp(inputExtension, ".pal")))) {
-		if ((fileInfo.st_size) >= CGRAM_SIZE) {
+		if (fileSize >= CGRAM_SIZE) {
 			printf("Error: .PAL files should be no larger than 0x200 bytes!\n");
 			return 1;
 		}
-		fread(paletteBuffer, sizeof(uint8_t), fileInfo.st_size, input); // Read palette data
-	}
-	
-	if ((!(strcmp(inputExtension, ".col")))) {
-		if ((fileInfo.st_size) != COL_SIZE) {
+		fread(paletteBuffer, sizeof(uint8_t), fileSize, input); // Read palette data
+	} else if ((!(strcmp(inputExtension, ".col")))) {
+		if (fileSize != COL_SIZE) {
 			printf("Error: .COL files should be 0x400 bytes long!\n");
 			return 1;
 		}
 		fread(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, input); // Read palette data
-	}
-	
-	if (!(strcmp(inputExtension, ".scl"))) {
-		if ((fileInfo.st_size) != SCL_SIZE) {
+	} else if (!(strcmp(inputExtension, ".scl"))) {
+		if (fileSize != SCL_SIZE) {
 			printf("Error: .SCL files should be 0x300 bytes long!\n");
 			return 1;
 		}
 		fseek(input, sizeof(SCLheader), SEEK_SET); // Skip .SCL header
 		fread(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, input); // Read palette data
+	} else {
+		printf("Error: Unrecognized input format %s!", inputExtension);
+		return 1;
 	}
 	
 	// Handle output format
 	if (!(strcmp(outputExtension, ".pal"))) {
 		fwrite(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, output); // Write palette data
-	}
-	
-	if (!(strcmp(outputExtension, ".col"))) {
+	} else if (!(strcmp(outputExtension, ".col"))) {
 		fwrite(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, output); // Write palette data
 		fwrite(COLfooter, sizeof(uint8_t), sizeof(COLfooter), output); // Write .COL footer
-	}
-	
-	if (!(strcmp(outputExtension, ".scl"))) {
+	} else if (!(strcmp(outputExtension, ".scl"))) {
 		fwrite(SCLheader, sizeof(uint8_t), sizeof(SCLheader), output); // Write .SCL header
 		fwrite(paletteBuffer, sizeof(uint8_t), CGRAM_SIZE, output); // Write palette data
+	} else {
+		printf("Error: Unrecognized output format %s!", outputExtension);
+		return 1;
 	}
 	
 	// Done, close files
