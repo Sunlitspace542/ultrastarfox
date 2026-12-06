@@ -201,7 +201,7 @@ speed_change
 	plp
 	rts
 
-	db	'MODIFIED FROM NINTENDO SHVC MOUSE BIOS Ver1.00'	;do not delete
+	db	'MODIFIED FROM SHVC MOUSE BIOS Ver1.00'	;do not delete
 ;
 ;			if user modifies program, then change to 
 ;			'MODIFIED FROM SHVC MOUSE BIOS Ver1.00'
