@@ -93,14 +93,14 @@ CRU.EXE and DECRU.EXE are versions prebuilt for MS-DOS.
 
 [sf_crunch + decrunch RHDN page](https://www.romhacking.net/utilities/1543/)
 
-## INCCOL.EXE
+## MAKECOL.EXE
 **Tool made by Sunlit**  
 A custom tool written for the palette packing process.  
-Takes a col file and a start and end offset parameter.  
+Takes a .COL file and a start and end offset parameter.  
 The start and end offsets are multiplied by 32.  
 To use:  
-``inccol [.col file] [start offset] [end offset]``  
-Output is written to ``col.tmp``.  
+``makecol [.col file] [start offset] [end offset]``  
+Output is appended to ``allcols.col`` (file must already exist).  
 
 ## palconv.exe
 **Tool made by Sunlit**  
